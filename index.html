@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>⚽ أفضل خماسي</title>
+<style>
+body{font-family:Arial,sans-serif;background:#101820;color:#fff;margin:0;display:grid;place-items:center;min-height:100vh}
+main{width:min(720px,92vw);background:#182631;border-radius:20px;padding:24px;box-sizing:border-box}
+h1{text-align:center}.card{background:#223746;padding:18px;border-radius:14px;margin:12px 0}
+button,input{padding:12px;border-radius:10px;border:0;margin:5px;font-size:16px}button{cursor:pointer}
+#chat{height:220px;overflow:auto;background:#0d151b;padding:10px;border-radius:10px}
+.row{display:flex;gap:8px}.row input{flex:1}
+.small{opacity:.7;font-size:13px}
+</style></head>
+<body><main>
+<h1>⚽ أفضل خماسي</h1>
+<div class="card">
+<h2>الغرفة</h2>
+<input id="room" placeholder="اسم الغرفة">
+<button onclick="createRoom()">إنشاء غرفة</button>
+<button onclick="joinRoom()">دخول</button>
+<p id="status" class="small">جاهز للعب.</p>
+</div>
+<div class="card">
+<h2>الشات النصي</h2>
+<div id="chat"></div>
+<div class="row"><input id="msg" placeholder="اكتب رسالة..."><button onclick="send()">إرسال</button></div>
+</div>
+<div class="card">
+<h2>اللعبة</h2>
+<p>اختر لاعبك وابدأ المباراة مع الموجودين في الغرفة.</p>
+<button onclick="addPlayer()">➕ إضافة لاعب</button>
+<div id="players"></div>
+</div>
+<script>
+let roomName="", players=[];
+function createRoom(){roomName=document.getElementById('room').value.trim()||'غرفة-1';status('تم إنشاء الغرفة: '+roomName)}
+function joinRoom(){roomName=document.getElementById('room').value.trim()||'غرفة-1';status('تم الدخول إلى الغرفة: '+roomName)}
+function status(t){document.getElementById('status').textContent=t}
+function send(){let x=document.getElementById('msg'),t=x.value.trim();if(!t)return;let c=document.getElementById('chat');c.innerHTML+=`<div>💬 ${escapeHtml(t)}</div>`;c.scrollTop=c.scrollHeight;x.value=''}
+function addPlayer(){players.push('لاعب '+(players.length+1));document.getElementById('players').innerHTML=players.map((p,i)=>`<div>⚽ ${p}</div>`).join('')}
+function escapeHtml(s){return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+</script></main></body></html>
